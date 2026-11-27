@@ -1,0 +1,43 @@
+<UserControl x:Class="SignalStrength.CoverageLegend" 
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:SignalStrength" Focusable="False"
+             AutomationProperties.Name="Estimated received power in dBm">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*" MaxWidth="310"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock VerticalAlignment="Center" FontSize="12" Margin="0,0,12,0">
+            <Run Text="Signal" FontWeight="SemiBold"/><Run Text=" dBm" Foreground="{DynamicResource Secondary}"/>
+        </TextBlock>
+        <StackPanel Grid.Column="1">
+            <Rectangle RadiusX="2" RadiusY="2" Height="6" Fill="{x:Static local:CoveragePalette.GradientBrush}"/>
+            <Grid Margin="0,2,0,0">
+                <Grid.Resources>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="FontSize" Value="11"/>
+                        <Setter Property="Foreground" Value="{DynamicResource Secondary}"/>
+                    </Style>
+                </Grid.Resources>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{x:Static local:CoveragePalette.MinimumLabel}"/>
+                <TextBlock Grid.Column="1" Margin="-20,0,0,0" Width="40" TextAlignment="Center"
+                           HorizontalAlignment="Left" Text="{x:Static local:CoveragePalette.LowerLabel}"/>
+                <TextBlock Grid.Column="2" Margin="-20,0,0,0" Width="40" TextAlignment="Center"
+                           HorizontalAlignment="Left" Text="{x:Static local:CoveragePalette.MidpointLabel}"/>
+                <TextBlock Grid.Column="3" Margin="-20,0,0,0" Width="40" TextAlignment="Center"
+                           HorizontalAlignment="Left" Text="{x:Static local:CoveragePalette.UpperLabel}"/>
+                <TextBlock Grid.Column="3" HorizontalAlignment="Right" Text="{x:Static local:CoveragePalette.MaximumLabel}"/>
+            </Grid>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Margin="14,0,0,0" Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Width="17" Height="12" VerticalAlignment="Center" BorderThickness="1"
+                    BorderBrush="{DynamicResource InputBorder}" Background="{x:Static local:CoveragePalette.HatchBrush}"/>
+            <TextBlock Text="No estimate" Style="{DynamicResource Small}" Margin="5,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

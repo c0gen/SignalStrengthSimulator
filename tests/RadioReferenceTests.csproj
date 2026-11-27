@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="RadioReferenceTests.cs" />
+    <Compile Include="../Core/Radio.cs" Link="Radio.cs" />
+    <None Include="../native/itm.dll" Link="itm.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="fixtures/ntia-itm/*.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="fixtures/usgs-path/profile.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

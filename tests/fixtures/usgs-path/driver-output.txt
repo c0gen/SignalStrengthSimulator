@@ -1,0 +1,39 @@
+itm.dll Version          v1.4
+ITMDrvr.exe Version      v1.4.0
+Date Generated           Thu Nov 26 17:05:11 2026
+Input Arguments          -i driver-input.txt -t profile.csv -o driver-output.txt -mode p2p -dbg 
+
+Inputs
+h_tx__meter              9.1          (meters)
+h_rx__meter              1.5          (meters)
+climate                  5            [Continental Temperate]
+N_0                      301.00       (N-Units)
+f__mhz                   146.52       (MHz)
+pol                      1            [Vertical]
+epsilon                  15
+sigma                    0.005
+mdvar                    1            [Accidental Mode]
+time                     50
+location                 50
+situation                50
+Mode                     Point-to-Point
+Terrain File             profile.csv
+
+Results
+ITM Warning Flags        0x0000       [No Warnings]
+ITM Return Code          0            [Success - No Errors]
+Basic Transmission Loss  128.2        (dB)
+
+Intermediate Values
+Free Space               100.8        (dB)
+d__km                    17.881       (km)
+theta_hzn_tx             -4.500       (mrad)
+theta_hzn_rx             40.618       (mrad)
+d_hzn_tx__meter          1887         (meters)
+d_hzn_rx__meter          15994        (meters)
+h_e_tx__meter            14.7         (meters)
+h_e_rx__meter            97.9         (meters)
+N_s                      250.1        (N-Units)
+delta_h__meter           595.1        (meters)
+A_ref__db                27.4         (dB)
+Mode of Propagation      1            [Line of Sight]
